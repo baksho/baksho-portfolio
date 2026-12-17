@@ -319,6 +319,11 @@ article td a:not(.btn),
     white-space: nowrap;
   }
 
+  // Small wobble of a tab's name while the cursor is on it (like the entries of the CV sidebar). Search and theme icons stay still.
+  .navbar-nav .nav-item:not(#search-toggle):not(#light-toggle) > .nav-link:hover {
+    animation: sb-tab-wobble 0.4s ease-out;
+  }
+
   // Search entry: show only the magnifier icon (the "ctrl k" hint text is hidden;
   // the shortcut still works). Delete this block to bring the text back.
   #search-toggle .nav-link {
@@ -327,6 +332,26 @@ article td a:not(.btn),
     i {
       font-size: 0.85rem;
     }
+  }
+}
+
+@keyframes sb-tab-wobble {
+  0% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-1px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar .navbar-nav .nav-item > .nav-link:hover {
+    animation: none;
   }
 }
 
