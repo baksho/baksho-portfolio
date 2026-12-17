@@ -11,6 +11,7 @@
  * and --sb-c1 / --sb-c2 (the logo ring, set by assets/js/landscape.js).
  ******************************************************************************/
 
+@use "sass:math";
 @use "variables" as v;
 
 :root {
@@ -999,18 +1000,24 @@ html.sb-nav-dock .sb-slot-icons {
 //   - the CV page (text column + the sidebar of categories) sits at the left edge, in line with the logo in the navbar
 //   - every other page starts its text where the CV's main column starts (one sidebar column in from the left padding)
 // Wide screens only; below 992px the page keeps its normal centred layout.
+//
+// sb-x($extra) = the page padding (--sb-pad, i.e. clamp(24px, 4vw, 64px)) plus $extra, written out as plain numbers.
+// It must not use var() inside calc(): the production build strips the spaces around "+" there, which makes the value invalid.
+// If you change --sb-pad (top of this file), change the three numbers here too.
+$sb-col: v.$max-content-width * 0.25; // width of the CV sidebar column = x where the CV's main column starts, counted from the container
+@function sb-x($extra) {
+  $op: if($extra < 0, "-", "+");
+  @return unquote("clamp(#{24px + $extra}, calc(4vw #{$op} #{math.abs($extra)}), #{64px + $extra})");
+}
 @media (min-width: 992px) {
-  :root {
-    --sb-text-left: calc(var(--sb-pad) + #{v.$max-content-width * 0.25}); // x where the text of a subpage starts
-  }
   body.sb-sub .container.sb-main {
     width: auto;
     max-width: v.$max-content-width;
-    margin-left: calc(var(--sb-text-left) - 15px); // 15px = the container's own padding
+    margin-left: sb-x($sb-col - 15px); // text starts at sb-x($sb-col); 15px = the container's own padding
     margin-right: auto;
   }
   body.sb-sub.sb-toc-left .container.sb-main {
-    margin-left: calc(var(--sb-pad) - 15px); // sidebar categories at the far left; the main column then starts at --sb-text-left
+    margin-left: sb-x(-15px); // sidebar categories at the far left; the main column then starts at sb-x($sb-col)
   }
 }
 
@@ -1027,7 +1034,7 @@ html.sb-nav-dock .sb-slot-icons {
 }
 
 // Light theme: the mesh is invisible behind the text and fades in towards the right edge of the screen.
-// The three stops are set in px from --sb-text-left so they follow the text column on any wide screen.
+// On wide screens the stops are measured from where the text starts, so they follow the text column.
 html[data-theme="light"] #sb-backdrop {
   opacity: 0.8;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 60%, rgba(0, 0, 0, 0.5) 88%, #000 100%);
@@ -1038,16 +1045,16 @@ html[data-theme="light"] #sb-backdrop {
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0,
-      transparent calc(var(--sb-text-left) + 360px),
-      rgba(0, 0, 0, 0.45) calc(var(--sb-text-left) + 770px),
-      #000 calc(var(--sb-text-left) + 1190px)
+      transparent #{sb-x($sb-col + 360px)},
+      rgba(0, 0, 0, 0.45) #{sb-x($sb-col + 770px)},
+      #000 #{sb-x($sb-col + 1190px)}
     );
     mask-image: linear-gradient(
       90deg,
       transparent 0,
-      transparent calc(var(--sb-text-left) + 360px),
-      rgba(0, 0, 0, 0.45) calc(var(--sb-text-left) + 770px),
-      #000 calc(var(--sb-text-left) + 1190px)
+      transparent #{sb-x($sb-col + 360px)},
+      rgba(0, 0, 0, 0.45) #{sb-x($sb-col + 770px)},
+      #000 #{sb-x($sb-col + 1190px)}
     );
   }
 }
