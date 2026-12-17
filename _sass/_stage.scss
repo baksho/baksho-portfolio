@@ -11,6 +11,8 @@
  * and --sb-c1 / --sb-c2 (the logo ring, set by assets/js/landscape.js).
  ******************************************************************************/
 
+@use "variables" as v;
+
 :root {
   --sb-pad: clamp(24px, 4vw, 64px); // page side padding (navbar + hero)
   --sb-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -991,7 +993,26 @@ html.sb-nav-dock .sb-slot-icons {
   margin: 0 !important;
 }
 
-/* ---- Backdrop on the other pages ----------------------------------------- */
+/* ---- Subpages: where the text sits, and the landscape behind it ------------ */
+
+// Every page except About keeps its text clear of the landscape:
+//   - the CV page (text column + the sidebar of categories) sits at the left edge, in line with the logo in the navbar
+//   - every other page starts its text where the CV's main column starts (one sidebar column in from the left padding)
+// Wide screens only; below 992px the page keeps its normal centred layout.
+@media (min-width: 992px) {
+  :root {
+    --sb-text-left: calc(var(--sb-pad) + #{v.$max-content-width * 0.25}); // x where the text of a subpage starts
+  }
+  body.sb-sub .container.sb-main {
+    width: auto;
+    max-width: v.$max-content-width;
+    margin-left: calc(var(--sb-text-left) - 15px); // 15px = the container's own padding
+    margin-right: auto;
+  }
+  body.sb-sub.sb-toc-left .container.sb-main {
+    margin-left: calc(var(--sb-pad) - 15px); // sidebar categories at the far left; the main column then starts at --sb-text-left
+  }
+}
 
 #sb-backdrop {
   position: fixed;
@@ -1004,12 +1025,40 @@ html.sb-nav-dock .sb-slot-icons {
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 22%, #000 62%);
   mask-image: linear-gradient(90deg, transparent 0%, transparent 22%, #000 62%);
 }
+
+// Light theme: the mesh is invisible behind the text and fades in towards the right edge of the screen.
+// The three stops are set in px from --sb-text-left so they follow the text column on any wide screen.
 html[data-theme="light"] #sb-backdrop {
   opacity: 0.8;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 60%, rgba(0, 0, 0, 0.5) 88%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0, transparent 60%, rgba(0, 0, 0, 0.5) 88%, #000 100%);
+}
+@media (min-width: 992px) {
+  html[data-theme="light"] #sb-backdrop {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(var(--sb-text-left) + 360px),
+      rgba(0, 0, 0, 0.45) calc(var(--sb-text-left) + 770px),
+      #000 calc(var(--sb-text-left) + 1190px)
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(var(--sb-text-left) + 360px),
+      rgba(0, 0, 0, 0.45) calc(var(--sb-text-left) + 770px),
+      #000 calc(var(--sb-text-left) + 1190px)
+    );
+  }
 }
 @media (max-width: 760px) {
   #sb-backdrop {
     opacity: 0.4;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  html[data-theme="light"] #sb-backdrop {
+    opacity: 0.3;
     -webkit-mask-image: none;
     mask-image: none;
   }
