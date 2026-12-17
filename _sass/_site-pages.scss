@@ -676,7 +676,8 @@ html[data-theme="dark"] .sb-paper-cover {
 .sb-paper-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start; // the arrow follows the text instead of sitting at the far right
+  gap: 0.6rem;
   width: 100%;
   margin-top: 1rem;
   padding: 0.7rem 0;

@@ -41,7 +41,7 @@ nav: false
 <p class="sb-paper-label">One-line interpretation</p>
 <p class="sb-paper-quote">{{ p.interpretation }}</p>
 <button type="button" class="sb-paper-row sb-sum-open" data-sum="sum-{{ p.id }}">Read quick summary <span aria-hidden="true">&#8599;</span></button>
-<a class="sb-paper-row sb-paper-more" href="{{ '/notes/' | append: p.id | append: '/' | relative_url }}">For more detailed notes, please click here <span aria-hidden="true">&rarr;</span></a>
+<a class="sb-paper-row sb-paper-more" href="{{ '/notes/' | append: p.id | append: '/' | relative_url }}">For detailed notes, click here <span aria-hidden="true">&rarr;</span></a>
 </article>
 {% endfor %}
 </div>
