@@ -1009,6 +1009,7 @@ $sb-col: v.$max-content-width * 0.25; // width of the CV sidebar column = x wher
   $op: if($extra < 0, "-", "+");
   @return unquote("clamp(#{24px + $extra}, calc(4vw #{$op} #{math.abs($extra)}), #{64px + $extra})");
 }
+$sb-cv-text-w: 1000px; // widest text column of the CV page
 @media (min-width: 992px) {
   body.sb-sub .container.sb-main {
     width: auto;
@@ -1018,6 +1019,23 @@ $sb-col: v.$max-content-width * 0.25; // width of the CV sidebar column = x wher
   }
   body.sb-sub.sb-toc-left .container.sb-main {
     margin-left: sb-x(-15px); // sidebar categories at the far left; the main column then starts at sb-x($sb-col)
+    max-width: $sb-col + $sb-cv-text-w + 30px;
+    margin-right: sb-x(-15px); // keeps the same page padding on the right
+    // fixed-width sidebar column, so a wider container only widens the text
+    .row > .col-sm-3 {
+      flex: 0 0 $sb-col;
+      max-width: $sb-col;
+    }
+    .row > .col-sm-9 {
+      flex: 0 0 calc(100% - #{$sb-col});
+      max-width: calc(100% - #{$sb-col});
+    }
+  }
+}
+// The sidebar categories start level with the first card ("Research Interests") instead of at the top of the page.
+@media (min-width: 576px) {
+  body.sb-toc-left #toc-sidebar {
+    margin-top: 7.3rem;
   }
 }
 
@@ -1045,16 +1063,16 @@ html[data-theme="light"] #sb-backdrop {
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0,
-      transparent #{sb-x($sb-col + 360px)},
-      rgba(0, 0, 0, 0.45) #{sb-x($sb-col + 770px)},
-      #000 #{sb-x($sb-col + 1190px)}
+      transparent #{sb-x($sb-col + 520px)},
+      rgba(0, 0, 0, 0.28) #{sb-x($sb-col + 970px)},
+      #000 #{sb-x($sb-col + 1500px)}
     );
     mask-image: linear-gradient(
       90deg,
       transparent 0,
-      transparent #{sb-x($sb-col + 360px)},
-      rgba(0, 0, 0, 0.45) #{sb-x($sb-col + 770px)},
-      #000 #{sb-x($sb-col + 1190px)}
+      transparent #{sb-x($sb-col + 520px)},
+      rgba(0, 0, 0, 0.28) #{sb-x($sb-col + 970px)},
+      #000 #{sb-x($sb-col + 1500px)}
     );
   }
 }

@@ -438,6 +438,10 @@ html.sb-modal-open {
   text-transform: uppercase;
   color: var(--global-text-color);
 }
+// Light theme: no white box behind the note, the page background shows through (the green bar stays)
+html[data-theme="light"] .sb-disclaimer {
+  background: transparent;
+}
 @media (max-width: 575px) {
   .sb-disclaimer {
     flex-direction: column;

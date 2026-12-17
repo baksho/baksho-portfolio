@@ -436,3 +436,8 @@ ul.timeline li::before {
   color: var(--global-theme-color);
   font-style: italic;
 }
+
+// Light theme: the CV cards have no white fill, only their thin outline
+html[data-theme="light"] .sb-cv .sb-cv-card {
+  background: transparent;
+}
