@@ -16,7 +16,7 @@
 
 :root {
   // Two thicknesses for divider lines, the same on every page and in both themes:
-  --sb-rule-section: 2px; // between sections / categories (CV sections, research-note collections, shelf and playground group titles, ...)
+  --sb-rule-section: 3px; // between sections / categories (CV sections, research-note collections, shelf and playground group titles, ...)
   --sb-rule-item: 1px; // between items inside a section (CV entries, rows inside a card, ...)
   --sb-pad: clamp(24px, 4vw, 64px); // page side padding (navbar + hero)
   --sb-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -1038,7 +1038,7 @@ $sb-cv-text-w: 1000px; // widest text column of the CV page
 // The sidebar categories start level with the first card ("Research Interests") instead of at the top of the page.
 @media (min-width: 576px) {
   body.sb-toc-left #toc-sidebar {
-    margin-top: 7.36rem;
+    margin-top: 7.42rem;
   }
 }
 
