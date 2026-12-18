@@ -437,7 +437,17 @@ ul.timeline li::before {
   font-style: italic;
 }
 
-// Light theme: the CV cards have no white fill, only their thin outline
+// Light theme: no box around a section. Sections are only separated by a thin divider (same 1px line as on the Research Notes page).
+// The text keeps the page's own left edge, so the side padding of the card is removed.
 html[data-theme="light"] .sb-cv .sb-cv-card {
   background: transparent;
+  border: 0;
+  border-top: 1px solid transparent; // keeps the first section at the same height as before
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+html[data-theme="light"] .sb-cv .sb-cv-card ~ .sb-cv-card {
+  border-top-color: var(--global-divider-color);
 }
