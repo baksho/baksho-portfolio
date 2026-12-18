@@ -5,6 +5,7 @@
 interests: My research interests lie at the intersection of machine learning, trustworthy AI, and computational biology. I am interested in developing principled methods for predictive reliability, uncertainty quantification, calibration, and interpretability. My research combines theoretical analysis with computational experiments to develop principled learning methods for scientific discovery, particularly uncertainty-aware probabilistic modeling, interpretable and reliable ML for interdisciplinary applications.
 education:
   - start: Oct 2023
+    end: Dec 2026
     location: Braunschweig, Germany
     title: Master of Science (M.Sc.) in Data Science
     org: Technische Universität Braunschweig, Germany
@@ -121,18 +122,20 @@ industry:
 skills:
   - name: Programming
     items: Python • Julia • SQL • MATLAB
+  - name: Trustworthy ML
+    items: Calibration • Conformal prediction • Uncertainty quantification • Distribution shift • Explainable AI • Gaussian Processes • Mechanistic interpretability
+  - name: Computational Biology
+    items: Gene regulatory networks • Multi-omics • Spatial omics • Gene ontology • Genomic sequence models
   - name: Deep Learning
-    items: Neural networks • Transformers • Representation learning • Parameter-efficient fine-tuning (PEFT)
-  - name: Statistical / Scientific ML
-    items: Uncertainty quantification • Calibration • Gaussian processes • Statistical learning • Distribution shift • Causal discovery • Graph learning • Multimodal learning
+    items: Transformers • Graph Neural Networks • Vision Language Models • Representation learning • Parameter-efficient fine-tuning (PEFT)
+  - name: LLM Agents
+    items: RAG • Multi-Agent Systems • Knowledge Graphs • LangChain • LangGraph • LLM APIs • Langfuse • FAISS • PageIndex
   - name: Libraries
     items: PyTorch • TensorFlow • Hugging Face • NumPy • Pandas • Scikit-learn
-  - name: LLM Systems
-    items: LLM APIs • RAG • Multi-Agent Systems • Knowledge Graphs • LangChain
   - name: Tools
     items: Git • Docker • Linux • LaTeX
   - name: Spoken Languages
-    items: English (Proficient) • Bengali (Native) • Hindi (Proficient) • German (Beginner)
+    items: English (C1) • Bengali (Native) • Hindi • German (A2)
 
 awards:
   - title: Deutschlandstipendium (2025/26)
