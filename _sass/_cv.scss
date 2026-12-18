@@ -258,7 +258,7 @@ ul.timeline li::before {
   grid-template-columns: 150px minmax(0, 1fr);
   column-gap: 1.4rem;
   padding: 1.1rem 0;
-  border-top: 1px solid var(--global-divider-color);
+  border-top: var(--sb-rule-item) solid var(--global-divider-color);
   &:first-of-type {
     border-top: 0;
     padding-top: 0.2rem;
@@ -359,7 +359,7 @@ ul.timeline li::before {
 .sb-cv-award,
 .sb-cv-ref {
   padding: 0.9rem 0;
-  border-top: 1px solid var(--global-divider-color);
+  border-top: var(--sb-rule-item) solid var(--global-divider-color);
   &:first-of-type {
     border-top: 0;
     padding-top: 0.1rem;
@@ -437,17 +437,19 @@ ul.timeline li::before {
   font-style: italic;
 }
 
-// Light theme: no box around a section. Sections are only separated by a thin divider (same 1px line as on the Research Notes page).
+// Both themes: no box around a section, and no fill (the page and the landscape show through).
+// Sections are separated only by a divider, the thicker "section" line (--sb-rule-section); the thin "item" line (--sb-rule-item)
+// is used between the entries inside a section, so the two levels are easy to tell apart.
 // The text keeps the page's own left edge, so the side padding of the card is removed.
-html[data-theme="light"] .sb-cv .sb-cv-card {
+html[data-theme] .sb-cv .sb-cv-card {
   background: transparent;
   border: 0;
-  border-top: 1px solid transparent; // keeps the first section at the same height as before
+  border-top: var(--sb-rule-section) solid transparent; // keeps the first section at the same height as the others
   border-radius: 0;
   box-shadow: none;
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
-html[data-theme="light"] .sb-cv .sb-cv-card ~ .sb-cv-card {
+html[data-theme] .sb-cv .sb-cv-card ~ .sb-cv-card {
   border-top-color: var(--global-divider-color);
 }

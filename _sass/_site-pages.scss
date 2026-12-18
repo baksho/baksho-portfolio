@@ -454,7 +454,13 @@ html[data-theme="light"] .sb-disclaimer {
 .sb-notes-sec {
   margin: 2.6rem 0 1rem;
   padding-top: 1.8rem;
-  border-top: 1px solid var(--global-divider-color);
+  border-top: var(--sb-rule-section) solid var(--global-divider-color);
+  // the first collection follows the "Please note" box directly, so it gets no line above it
+  &:first-of-type {
+    margin-top: 1.2rem;
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 .sb-notes-head {
   display: flex;
@@ -774,7 +780,7 @@ html[data-theme="dark"] .sb-paper-cover {
   h2 {
     margin: 2.2rem 0 0.7rem;
     padding-top: 1.2rem;
-    border-top: 1px solid var(--global-divider-color);
+    border-top: var(--sb-rule-section) solid var(--global-divider-color);
     font-size: 1.4rem;
     font-weight: 700;
   }
@@ -1048,7 +1054,7 @@ html[data-theme="dark"] .sb-paper-cover {
 .sb-shelf-title {
   margin: 2.4rem 0 0;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--global-divider-color);
+  border-bottom: var(--sb-rule-section) solid var(--global-divider-color);
   font-size: 1.3rem;
   font-weight: 700;
   &:first-of-type {

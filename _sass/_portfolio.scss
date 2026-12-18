@@ -97,7 +97,7 @@ li {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--global-text-color-light);
-  border-bottom: 1px solid var(--global-divider-color);
+  border-bottom: var(--sb-rule-section) solid var(--global-divider-color);
   padding-bottom: 0.45rem;
   margin: 2.4rem 0 1.2rem;
 
@@ -237,7 +237,7 @@ article td a:not(.btn),
     color: var(--global-text-color-light);
     text-align: left;
     border-top: none;
-    border-bottom: 1px solid var(--global-divider-color);
+    border-bottom: var(--sb-rule-section) solid var(--global-divider-color);
     padding: 0 0 0.45rem;
     margin: 2.2rem 0 1.2rem;
   }
