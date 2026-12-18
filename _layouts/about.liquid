@@ -58,6 +58,10 @@ layout: default
   <div class="sb-scroll sb-chrome" aria-hidden="true">SCROLL<span></span></div>
 </section>
 
+{% if page.christmas %}
+  {% include christmas.liquid %}
+{% endif %}
+
 <!-- The page itself. The name, role line and icons above fly into the three slots below as you scroll. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <filter id="sbRough" x="-5%" y="-40%" width="110%" height="180%">

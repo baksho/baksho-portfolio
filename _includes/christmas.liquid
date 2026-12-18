@@ -1,0 +1,649 @@
+{% comment %}
+  Christmas decorations for the About page (temporary).
+  ON / OFF:   `christmas: true` in _pages/about.md (set it to false, or delete the line, to switch everything off).
+  REMOVE FOR GOOD: delete this file, the include block that mentions christmas in _layouts/about.liquid, and the `christmas:` line in _pages/about.md.
+  Contents: snowfall (whole page); in the hero: Santa's sleigh with four reindeer flying by (Santa laughing "Ho ho ho!") and pine trees along the bottom, on which the falling snow piles up.
+  Everything is self-contained in this file (markup, styles, script). Animations are switched off for visitors who prefer reduced motion.
+{% endcomment %}
+<div class="xm" id="xm" aria-hidden="true">
+  <canvas class="xm-snow sb-chrome" id="xmSnow"></canvas>
+
+  <div class="xm-layer sb-chrome" id="xmLayer">
+    <canvas class="xm-trees" id="xmTrees"></canvas>
+
+    <!-- Santa's sleigh and reindeer, flying by every now and then -->
+    <div class="xm-fly" id="xmFly">
+      <span class="xm-bubble"><b>Ho</b> <b>ho</b> <b>ho!</b></span>
+      <svg class="xm-team" viewBox="0 0 560 190" aria-hidden="true">
+        <defs>
+          <g id="xmDeerT">
+        <!-- far legs -->
+        <g class="xm-leg xm-leg-b" stroke="var(--xm-deer-dark)" stroke-width="6" stroke-linecap="round" fill="none">
+          <path d="M70 78 L44 96"/>
+          <path d="M122 80 L152 90"/>
+          <circle cx="44" cy="96" r="3.2" fill="#241a14" stroke="none"/>
+          <circle cx="152" cy="90" r="3.2" fill="#241a14" stroke="none"/>
+        </g>
+        <!-- tail, body, neck, head -->
+        <ellipse cx="50" cy="58" rx="8" ry="6" fill="#f6f1e8"/>
+        <ellipse cx="94" cy="64" rx="48" ry="23" fill="var(--xm-deer)" transform="rotate(-4 94 64)"/>
+        <ellipse cx="94" cy="74" rx="36" ry="10" fill="#f6f1e8" fill-opacity=".55" transform="rotate(-4 94 70)"/>
+        <path d="M124 54 C136 44 144 34 150 22 L166 28 C160 44 152 58 140 70 Z" fill="var(--xm-deer)"/>
+        <ellipse cx="164" cy="26" rx="17" ry="10" fill="var(--xm-deer)" transform="rotate(24 164 26)"/>
+        <ellipse class="xm-nose" cx="176" cy="33" rx="6" ry="4.5" fill="var(--xm-deer-dark)" transform="rotate(24 176 33)"/>
+        <path d="M152 18 L146 4 L160 13 Z" fill="var(--xm-deer-dark)"/>
+        <circle cx="168" cy="22" r="2" fill="#241a14"/>
+        <path d="M126 46 L131 82" stroke="#c93a3a" stroke-width="5" stroke-linecap="round"/>
+        <!-- antlers -->
+        <g fill="none" stroke="#e9d3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M158 15 C157 4 150 -3 144 -10"/>
+          <path d="M156 7 C151 6 146 7 141 4"/>
+          <path d="M152 -2 C156 -6 156 -11 154 -15"/>
+          <path d="M165 15 C168 6 166 -2 170 -9"/>
+          <path d="M167 6 C172 5 176 2 179 -3"/>
+        </g>
+        <!-- near legs -->
+        <g class="xm-leg xm-leg-f" stroke="var(--xm-deer)" stroke-width="6.5" stroke-linecap="round" fill="none">
+          <path d="M80 80 L52 100"/>
+          <path d="M130 82 L162 94"/>
+          <circle cx="52" cy="100" r="3.6" fill="#241a14" stroke="none"/>
+          <circle cx="162" cy="94" r="3.6" fill="#241a14" stroke="none"/>
+        </g>
+          </g>
+        </defs>
+
+        <!-- reins, drawn first so they sit behind the reindeer -->
+        <g fill="none" stroke="var(--xm-rein)" stroke-width="1.5" stroke-linecap="round">
+          <path d="M112 118 Q140 136 232 128"/>
+          <path d="M232 128 Q262 118 322 110"/>
+          <path d="M322 110 Q352 98 412 92"/>
+          <path d="M412 92 Q442 80 502 74"/>
+        </g>
+
+        <g id="xmTeam"></g>
+
+        <!-- sleigh -->
+        <g class="xm-sleigh">
+          <!-- runners and struts -->
+          <path d="M6 168 C6 177 34 180 70 178 L120 176 C136 176 144 166 136 158" fill="none" stroke="#d9a93a" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M30 158 L30 170 M66 160 L66 176 M108 158 L108 174" stroke="#d9a93a" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- sack of presents -->
+          <path d="M14 112 C8 92 22 76 40 78 C56 80 62 98 56 118 Z" fill="#efe6d6" stroke="#cdbfa6" stroke-width="1.2"/>
+          <rect x="16" y="62" width="17" height="15" rx="2" fill="#2e9e62"/>
+          <rect x="23" y="62" width="3.4" height="15" fill="#f3c64a"/>
+          <rect x="35" y="56" width="16" height="22" rx="2" fill="#2f7fd1"/>
+          <rect x="35" y="64" width="16" height="3.4" fill="#fff" fill-opacity=".85"/>
+          <rect x="25" y="46" width="13" height="14" rx="2" fill="#d63a3a"/>
+          <rect x="30" y="46" width="3" height="14" fill="#f3c64a"/>
+          <!-- Santa -->
+          <g class="xm-santa-g">
+            <path d="M68 128 C66 108 72 92 90 90 C106 92 110 108 106 128 Z" fill="#d03a3a"/>
+            <path d="M88 92 L88 128" stroke="#fbfbfd" stroke-width="5"/>
+            <path d="M100 100 Q116 104 118 116" fill="none" stroke="#d03a3a" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="118" cy="117" r="4.4" fill="#fbfbfd"/>
+            <!-- head -->
+            <circle cx="90" cy="72" r="13" fill="#f6c9a0"/>
+            <circle cx="81.5" cy="75" r="2.6" fill="#f08a8a" fill-opacity=".6"/>
+            <circle cx="98.5" cy="75" r="2.6" fill="#f08a8a" fill-opacity=".6"/>
+            <path d="M82 67q3-4.2 6 0M92 67q3-4.2 6 0" fill="none" stroke="#3a2a20" stroke-width="2" stroke-linecap="round"/>
+            <path d="M77.5 73C77 92 103 92 102.5 73C98 81 82 81 77.5 73Z" fill="#fbfbfd"/>
+            <ellipse cx="90" cy="82" rx="4.6" ry="4.2" fill="#8e1f2c"/>
+            <ellipse cx="90" cy="84" rx="2.6" ry="1.8" fill="#e86d78"/>
+            <path d="M90 76c-2-2.4-7-2.4-8.6 0 1.6 3 6.2 3 8.6 0zM90 76c2-2.4 7-2.4 8.6 0-1.6 3-6.2 3-8.6 0z" fill="#fbfbfd" stroke="#dfe3ea" stroke-width=".6"/>
+            <circle cx="90" cy="74.5" r="2.4" fill="#ee8f86"/>
+            <!-- hat, its tip streaming backwards -->
+            <path d="M77 62C77 46 92 38 104 50L104 62Z" fill="#d03a3a"/>
+            <path d="M80 50C70 44 62 50 56 60" fill="none" stroke="#d03a3a" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="55" cy="62" r="4.8" fill="#fbfbfd" stroke="#dfe3ea" stroke-width=".6"/>
+            <rect x="75" y="58" width="31" height="7" rx="3.5" fill="#fbfbfd" stroke="#dfe3ea" stroke-width=".6"/>
+          </g>
+          <!-- sleigh body in front -->
+          <path d="M8 124 C8 156 32 168 66 168 L118 168 C134 168 142 148 140 120 L124 122 C108 138 40 140 8 124Z" fill="#c93a3a"/>
+          <path d="M6 122 C40 140 108 138 128 118" fill="none" stroke="#f3c64a" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M26 150 C50 160 100 160 124 148" fill="none" stroke="#f3c64a" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .xm,
+  .xm-layer {
+    --xm-deer: #8a5a36;
+    --xm-deer-dark: #5f3b21;
+    --xm-rein: rgba(90, 60, 35, 0.85);
+  }
+  html[data-theme='dark'] .xm,
+  html[data-theme='dark'] .xm-layer {
+    --xm-deer: #b98456;
+    --xm-deer-dark: #86593a;
+    --xm-rein: rgba(235, 200, 150, 0.8);
+  }
+
+  /* snowfall: one canvas over the whole page, below the navigation bar */
+  .xm-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 950;
+    pointer-events: none;
+  }
+
+  /* sleigh and trees live inside the hero (it clips them) */
+  .xm-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .xm-trees {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0;
+  }
+
+  .xm-fly {
+    position: absolute;
+    top: 9%;
+    left: 0;
+    width: clamp(250px, 34vw, 520px);
+    opacity: 0;
+    animation: xm-fly 28s linear 2s infinite;
+  }
+  .xm-team {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    animation: xm-bob 1.6s ease-in-out infinite;
+  }
+  @keyframes xm-fly {
+    0% {
+      opacity: 1;
+      transform: translate3d(-110%, 40px, 0);
+    }
+    44% {
+      opacity: 1;
+      transform: translate3d(calc(100vw + 20px), -50px, 0);
+    }
+    44.1%,
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(100vw + 20px), -50px, 0);
+    }
+  }
+  @keyframes xm-bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-1.2deg);
+    }
+    50% {
+      transform: translateY(-7px) rotate(1.2deg);
+    }
+  }
+  .xm-dd {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: xm-deerbob 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes xm-deerbob {
+    from {
+      transform: translateY(0) rotate(-2.5deg);
+    }
+    to {
+      transform: translateY(-5px) rotate(2.5deg);
+    }
+  }
+  .xm-leg {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: xm-gallop 0.65s ease-in-out infinite alternate;
+  }
+  .xm-leg-b {
+    animation-delay: -0.3s;
+  }
+  @keyframes xm-gallop {
+    from {
+      transform: rotate(-9deg);
+    }
+    to {
+      transform: rotate(11deg);
+    }
+  }
+  .xm-santa-g {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: xm-laugh 0.4s ease-in-out infinite alternate;
+  }
+  @keyframes xm-laugh {
+    from {
+      transform: translateY(0) rotate(-2.5deg);
+    }
+    to {
+      transform: translateY(-3px) rotate(2.5deg);
+    }
+  }
+
+  /* speech bubble travels with the sleigh, above Santa */
+  .xm-bubble {
+    position: absolute;
+    left: 4%;
+    top: -4px;
+    padding: 4px 11px 5px;
+    border: 2px solid #c93a3a;
+    border-radius: 14px;
+    background: #fff;
+    color: #c93a3a;
+    font: italic 800 15px/1.15 var(--sb-sans, system-ui, sans-serif);
+    white-space: nowrap;
+    transform-origin: 70% 100%;
+    animation: xm-bubble 4.8s ease-in-out infinite;
+  }
+  .xm-bubble::before {
+    content: '';
+    position: absolute;
+    left: 62%;
+    bottom: -10px;
+    border: 6px solid transparent;
+    border-top: 9px solid #c93a3a;
+    border-bottom: 0;
+  }
+  .xm-bubble::after {
+    content: '';
+    position: absolute;
+    left: calc(62% + 1px);
+    bottom: -6px;
+    border: 5px solid transparent;
+    border-top: 7px solid #fff;
+    border-bottom: 0;
+  }
+  .xm-bubble b {
+    display: inline-block;
+    font-weight: 800;
+    animation: xm-pop 4.8s ease-out infinite;
+  }
+  .xm-bubble b:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+  .xm-bubble b:nth-child(3) {
+    animation-delay: 0.6s;
+  }
+  @keyframes xm-bubble {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    5%,
+    58% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    66%,
+    100% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+  @keyframes xm-pop {
+    0%,
+    4% {
+      transform: scale(0.2);
+    }
+    10% {
+      transform: scale(1.3);
+    }
+    15%,
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .xm-fly {
+      top: 4%;
+    }
+    .xm-bubble {
+      font-size: 12px;
+      padding: 3px 8px 4px;
+    }
+  }
+
+  /* reduced motion: nothing moves; the sleigh and the falling snow are not shown (the trees stay, with a little snow) */
+  @media (prefers-reduced-motion: reduce) {
+    .xm-fly,
+    .xm-snow {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var hero = document.getElementById('sbHero');
+    var layer = document.getElementById('xmLayer');
+    if (hero && layer) hero.appendChild(layer);
+
+    /* reindeer team: four copies of one reindeer, harnessed in a row (the last one has a red nose) */
+    var tpl = document.getElementById('xmDeerT');
+    var team = document.getElementById('xmTeam');
+    var NS = 'http://www.w3.org/2000/svg';
+    if (tpl && team) {
+      var spots = [
+        [162, 84],
+        [252, 66],
+        [342, 48],
+        [432, 30],
+      ];
+      for (var i = 0; i < spots.length; i++) {
+        var outer = document.createElementNS(NS, 'g');
+        outer.setAttribute('transform', 'translate(' + spots[i][0] + ' ' + spots[i][1] + ') scale(0.57)');
+        var inner = tpl.cloneNode(true);
+        inner.removeAttribute('id');
+        inner.setAttribute('class', 'xm-dd');
+        inner.style.animationDelay = -i * 0.27 + 's';
+        var legs = inner.querySelectorAll('.xm-leg');
+        for (var j = 0; j < legs.length; j++) {
+          legs[j].style.animationDelay = -i * 0.21 - (legs[j].classList.contains('xm-leg-b') ? 0.3 : 0) + 's';
+        }
+        if (i === spots.length - 1) inner.querySelector('.xm-nose').setAttribute('fill', '#d63a3a');
+        outer.appendChild(inner);
+        team.appendChild(outer);
+      }
+    }
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var root = document.documentElement;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    new MutationObserver(function () {
+      dark = root.getAttribute('data-theme') === 'dark';
+      if (reduced) drawTrees();
+    }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+    /* ---------- pine trees along the bottom of the hero, snow piles up on their branches ---------- */
+    var tc = document.getElementById('xmTrees');
+    var tctx = tc && tc.getContext('2d');
+    var tw = 0;
+    var th = 0;
+    var trees = [];
+    var tflakes = [];
+    var spawn = 0;
+
+    function rng(seed) {
+      return function () {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+    }
+    function buildTrees() {
+      if (!tc || !hero) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      tw = hero.clientWidth;
+      th = Math.round(Math.max(120, Math.min(250, tw * 0.17)));
+      tc.style.height = th + 'px';
+      tc.width = Math.round(tw * dpr);
+      tc.height = Math.round(th * dpr);
+      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var r = rng(20261224);
+      var n = Math.max(5, Math.min(15, Math.round(tw / 105)));
+      var old = trees;
+      trees = [];
+      for (var i = 0; i < n; i++) {
+        var H = th * (0.5 + 0.5 * r());
+        var F = H * 0.9;
+        var cx = ((i + 0.5) / n + ((r() - 0.5) * 0.5) / n) * tw;
+        var t = { cx: cx, H: H, F: F, top: th - H, tiers: [] };
+        for (var k = 0; k < 4; k++) {
+          var ty = t.top + k * F * 0.2;
+          t.tiers.push({
+            ty: ty,
+            by: ty + F * 0.4,
+            hw: F * (0.12 + 0.07 * k),
+            s: old[i] && old[i].tiers[k] ? old[i].tiers[k].s : 0.1 + 0.15 * r(),
+            hold: 0,
+            shed: false,
+          });
+        }
+        trees.push(t);
+      }
+      trees.sort(function (a, b) {
+        return a.H - b.H;
+      });
+    }
+
+    function surfaceAt(x) {
+      /* topmost branch surface at x over all trees: returns {tier, y} or null */
+      var best = null;
+      for (var i = 0; i < trees.length; i++) {
+        var t = trees[i];
+        var dx = Math.abs(x - t.cx);
+        if (dx > t.tiers[3].hw) continue;
+        for (var k = 0; k < 4; k++) {
+          var ti = t.tiers[k];
+          if (dx > ti.hw) continue;
+          var y = ti.ty + (dx / ti.hw) * (ti.by - ti.ty);
+          if (!best || y < best.y) best = { tier: ti, y: y, tree: t, k: k };
+        }
+      }
+      return best;
+    }
+
+    function drawTrees() {
+      if (!tctx) return;
+      tctx.clearRect(0, 0, tw, th);
+      var g1 = dark ? '#2a6b4c' : '#2f7a56';
+      var g2 = dark ? '#1d4f38' : '#245f43';
+      var trunk = dark ? '#5a3d28' : '#6b4a2e';
+      for (var i = 0; i < trees.length; i++) {
+        var t = trees[i];
+        tctx.fillStyle = trunk;
+        tctx.fillRect(t.cx - t.F * 0.045, th - t.H * 0.12, t.F * 0.09, t.H * 0.12);
+        for (var k = 3; k >= 0; k--) {
+          var ti = t.tiers[k];
+          tctx.beginPath();
+          tctx.moveTo(t.cx, ti.ty);
+          tctx.lineTo(t.cx + ti.hw, ti.by);
+          tctx.lineTo(t.cx - ti.hw, ti.by);
+          tctx.closePath();
+          tctx.fillStyle = g1;
+          tctx.fill();
+          tctx.beginPath();
+          tctx.moveTo(t.cx, ti.ty);
+          tctx.lineTo(t.cx + ti.hw, ti.by);
+          tctx.lineTo(t.cx, ti.by);
+          tctx.closePath();
+          tctx.fillStyle = g2;
+          tctx.fill();
+          /* snow lying along both slanted edges of the branch */
+          var mm = (ti.by - ti.ty) / ti.hw;
+          var bw = ti.hw * (0.03 + 0.13 * ti.s);
+          for (var sd = -1; sd <= 1; sd += 2) {
+            tctx.beginPath();
+            tctx.moveTo(t.cx, ti.ty);
+            tctx.lineTo(t.cx + sd * ti.hw, ti.by);
+            tctx.lineTo(t.cx + sd * (ti.hw - bw), ti.by);
+            tctx.lineTo(t.cx, ti.ty + bw * mm);
+            tctx.closePath();
+            tctx.fillStyle = dark ? '#fff' : '#e6eff9';
+            tctx.fill();
+            if (!dark) {
+              tctx.lineWidth = 0.9;
+              tctx.strokeStyle = 'rgba(120,150,195,0.75)';
+              tctx.stroke();
+            }
+          }
+          /* snow cap: a smaller copy of the tier from its tip down, with a lumpy lower edge */
+          var kk = 0.06 + 0.3 * ti.s;
+          var yy = ti.ty + kk * (ti.by - ti.ty);
+          var xx = kk * ti.hw;
+          tctx.beginPath();
+          tctx.moveTo(t.cx, ti.ty - 1);
+          tctx.lineTo(t.cx + xx, yy);
+          var bumps = 3;
+          for (var b = 0; b < bumps; b++) {
+            var x0 = t.cx + xx - (2 * xx * b) / bumps;
+            var x1 = t.cx + xx - (2 * xx * (b + 1)) / bumps;
+            tctx.quadraticCurveTo((x0 + x1) / 2, yy + 3 + kk * 6, x1, yy);
+          }
+          tctx.closePath();
+          tctx.fillStyle = dark ? '#fff' : '#e6eff9';
+          tctx.fill();
+          if (!dark) {
+            tctx.lineWidth = 0.9;
+            tctx.strokeStyle = 'rgba(120,150,195,0.75)';
+            tctx.stroke();
+          }
+        }
+      }
+      if (!reduced) {
+        for (var f = 0; f < tflakes.length; f++) {
+          var fl = tflakes[f];
+          tctx.beginPath();
+          tctx.arc(fl.x, fl.y, fl.r, 0, 6.2832);
+          tctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, fl.y / 18) + ')';
+          tctx.fill();
+          if (!dark) {
+            tctx.lineWidth = 0.8;
+            tctx.strokeStyle = 'rgba(110,140,190,' + 0.7 * Math.min(1, fl.y / 18) + ')';
+            tctx.stroke();
+          }
+        }
+      }
+    }
+
+    function stepTrees(dt) {
+      spawn += dt * (6 + (22 * tw) / 1440);
+      while (spawn >= 1) {
+        spawn -= 1;
+        tflakes.push({
+          x: Math.random() * tw,
+          y: -4,
+          vy: 28 + Math.random() * 34,
+          sw: Math.random() * 6,
+          ph: Math.random() * 6.28,
+          r: 1.2 + Math.random() * 1.4,
+        });
+      }
+      for (var i = tflakes.length - 1; i >= 0; i--) {
+        var f = tflakes[i];
+        f.y += f.vy * dt;
+        f.ph += dt * 1.2;
+        f.x += Math.sin(f.ph) * f.sw * dt;
+        var s = surfaceAt(f.x);
+        if (s && f.y >= s.y - 1) {
+          s.tier.s = Math.min(1, s.tier.s + 0.03);
+          /* part of it slides down onto the branch below */
+          if (s.tree.tiers[s.k + 1]) s.tree.tiers[s.k + 1].s = Math.min(1, s.tree.tiers[s.k + 1].s + 0.02);
+          tflakes.splice(i, 1);
+        } else if (f.y > th + 4) {
+          tflakes.splice(i, 1);
+        }
+      }
+      /* a full branch now and then slumps and shakes most of its snow off */
+      for (var a = 0; a < trees.length; a++) {
+        for (var b = 0; b < 4; b++) {
+          var ti = trees[a].tiers[b];
+          if (ti.shed) {
+            ti.s -= 0.45 * dt;
+            if (ti.s <= 0.3) {
+              ti.shed = false;
+              ti.hold = 0;
+            }
+          } else if (ti.s >= 1) {
+            ti.hold += dt;
+            if (ti.hold > 6 + ((a * 7 + b * 3) % 9)) ti.shed = true;
+          }
+        }
+      }
+    }
+
+    buildTrees();
+    drawTrees();
+    window.addEventListener('resize', function () {
+      buildTrees();
+      drawTrees();
+    });
+    if (reduced) return;
+
+    /* ---------- snowfall over the whole page ---------- */
+    var cv = document.getElementById('xmSnow');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var flakes = [];
+    var w = 0;
+    var h = 0;
+    var running = true;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(40, Math.min(130, Math.round((w * h) / 14000)));
+      while (flakes.length < n) flakes.push(make(true));
+      flakes.length = n;
+    }
+    function make(anywhere) {
+      var z = Math.random(); // 0 = far, 1 = near
+      return {
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : -10,
+        r: 1 + z * 2.6,
+        vy: 22 + z * 48,
+        sw: 8 + Math.random() * 22,
+        ph: Math.random() * 6.28,
+        sp: 0.4 + Math.random() * 0.8,
+        a: 0.55 + z * 0.4,
+      };
+    }
+    var last = performance.now();
+    function frame(t) {
+      if (!running) return;
+      var dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy * dt;
+        f.ph += f.sp * dt;
+        var x = f.x + Math.sin(f.ph) * f.sw;
+        if (f.y > h + 8) {
+          flakes[i] = make(false);
+          flakes[i].x = Math.random() * w;
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(x, f.y, f.r, 0, 6.2832);
+        if (dark) {
+          ctx.fillStyle = 'rgba(255,255,255,' + f.a * 0.9 + ')';
+          ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, f.a + 0.15) + ')';
+          ctx.fill();
+          ctx.lineWidth = 0.9;
+          ctx.strokeStyle = 'rgba(110,140,190,' + f.a * 0.75 + ')';
+          ctx.stroke();
+        }
+      }
+      stepTrees(dt);
+      drawTrees();
+      requestAnimationFrame(frame);
+    }
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden;
+      if (running) {
+        last = performance.now();
+        requestAnimationFrame(frame);
+      }
+    });
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(frame);
+  })();
+</script>

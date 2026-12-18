@@ -1,6 +1,7 @@
 ---
 layout: about
 full_bleed: true # the About layout is full width (hero + landscape); other pages use the normal container
+christmas: true # temporary Christmas decorations (snow, reindeer, balls, Santa). Set to false or delete this line to switch them off; see _includes/christmas.liquid
 title: about
 permalink: /
 subtitle: Data Science · TU Braunschweig
